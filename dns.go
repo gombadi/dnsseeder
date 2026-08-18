@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"strings"
 	//	"sync"
 
 	"github.com/miekg/dns"
@@ -146,7 +147,7 @@ func handleDNS(w dns.ResponseWriter, r *dns.Msg) {
 
 	config.dnsmtx.RLock()
 	// if the dns map does not have a key for the request it will return an empty slice
-	m.Answer = config.dns[r.Question[0].Name+qtype]
+	m.Answer = config.dns[strings.ToLower(r.Question[0].Name)+qtype]
 	config.dnsmtx.RUnlock()
 
 	w.WriteMsg(m)

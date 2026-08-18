@@ -7,6 +7,7 @@ import (
 	"log"
 	"os"
 	"strconv"
+	"strings"
 )
 
 // JNetwork is the exported struct that is read from the network file
@@ -98,7 +99,7 @@ func initNetwork(jnw JNetwork) (*dnsseeder, error) {
 	seeder.ttl = jnw.TTL
 	seeder.name = jnw.Name
 	seeder.desc = jnw.Desc
-	seeder.dnsHost = jnw.DNSName
+	seeder.dnsHost = strings.ToLower(jnw.DNSName)
 
 	// conver the network magic number to a Uint32
 	t1, err := strconv.ParseUint(jnw.ID, 0, 32)
